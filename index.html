@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Usuario – Neon CyberGrid</title>
+<style>
+body {
+  background: radial-gradient(circle at center, #0a0a1a, #000);
+  color: #cce0ff;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: rgba(10, 20, 40, 0.8);
+  border: 1px solid #0ff;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #0ff;
+  padding: 20px;
+}
+h2 {
+  color: #00bfff;
+  text-shadow: 0 0 10px #00bfff;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 6px;
+  background: #111;
+  color: #0ff;
+}
+button {
+  padding: 10px 20px;
+  margin: 10px 5px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#registrar { background: #ff4040; color: white; box-shadow: 0 0 10px #ff4040; }
+#iniciar { background: #007bff; color: white; box-shadow: 0 0 10px #007bff; }
+.status { margin-top: 10px; font-weight: bold; }
+.chat-box {
+  margin-top: 20px;
+  background: rgba(0, 0, 30, 0.7);
+  border: 1px solid #0ff;
+  border-radius: 8px;
+  padding: 10px;
+  height: 200px;
+  overflow-y: auto;
+}
+textarea {
+  width: 100%;
+  height: 50px;
+  margin-top: 10px;
+  background: #111;
+  color: #0ff;
+  border: 1px solid #0ff;
+  border-radius: 6px;
+}
+#enviar {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>PANEL DE USUARIO</h2>
+  <label>Número de teléfono</label>
+  <input id="telefono" type="text" value="(506)64680539">
+  <label>Nombre</label>
+  <input id="nombre" type="text" value="Luis">
+  <button id="registrar">REGISTRAR</button>
+  <button id="iniciar">INICIAR SESIÓN</button>
+  <div class="status" id="estado">🔴 No autenticado</div>
+
+  <h2>CONTACTOS</h2>
+  <div id="contactos">Error cargando contactos.</div>
+
+  <h2>CHAT</h2>
+  <div id="chatEstado">Estado: Sin chat | WebSocket: desconectado</div>
+  <div class="chat-box" id="mensajes">No hay mensajes aún.</div>
+  <textarea id="mensaje" placeholder="Escribe tu mensaje..."></textarea>
+  <button id="enviar">ENVIAR</button>
+</div>
+
+<script>
+let autenticado = false;
+let mensajes = [];
+
+document.getElementById("iniciar").onclick = () => {
+  autenticado = true;
+  document.getElementById("estado").innerHTML = "🟢 AUTENTICADO como Luis ((506)64680539)";
+  document.getElementById("chatEstado").innerHTML = "Estado: Conectado | WebSocket: simulado";
+};
+
+document.getElementById("registrar").onclick = () => {
+  alert("Usuario registrado correctamente (modo demo).");
+};
+
+document.getElementById("enviar").onclick = () => {
+  const msg = document.getElementById("mensaje").value.trim();
+  if (!msg) return;
+  mensajes.push("Tú: " + msg);
+  document.getElementById("mensajes").innerHTML = mensajes.join("<br>");
+  document.getElementById("mensaje").value = "";
+};
+</script>
+</body>
+</html>
